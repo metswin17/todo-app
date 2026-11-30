@@ -2,8 +2,9 @@
 import { useContext, useState } from 'react';
 import { Pagination, Card, Button } from '@mantine/core';
 import { SettingsContext } from '../../Context/SettingsContext';
+import Auth from '../../Auth/Auth';
 
-function List({ list, toggleComplete }) {
+function List({ list, toggleComplete, deleteItem }) {
   const { hideCompleted, itemsPerPage, sortWord } = useContext(SettingsContext);
 
   const [activePage, setActivePage] = useState(1);
@@ -38,6 +39,7 @@ function List({ list, toggleComplete }) {
           <p>Assigned to: {item.assignee}</p>
           <p>Difficulty: {item.difficulty}</p>
 
+          <Auth capability="update">
           <Button
   type="button"
   variant="light"
@@ -46,6 +48,18 @@ function List({ list, toggleComplete }) {
 >
   Complete: {item.complete.toString()}
 </Button>
+</Auth>
+
+<Auth capability="delete">
+  <Button
+    type="button"
+    color="red"
+    variant="light"
+    onClick={() => deleteItem(item.id)}
+  >
+    Delete
+  </Button>
+</Auth>
 
           </Card>
       ))}

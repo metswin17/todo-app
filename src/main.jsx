@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client';
 import '@mantine/core/styles.css';
 import { MantineProvider } from '@mantine/core';
 
+import { AuthProvider } from './Auth/Context';
 import App from './App';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -11,7 +12,9 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <MantineProvider>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </MantineProvider>
   </React.StrictMode>
 );
