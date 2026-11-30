@@ -5,14 +5,23 @@ import { SettingsProvider } from '../../Context/SettingsContext';
 import Todo from '.';
 import { useContext } from 'react';
 import { SettingsContext } from '../../Context/SettingsContext';
+import { AuthContext } from '../../Auth/Context';
 
 describe('ToDo Component Tests', () => {
   test('render a header element as expected', () => {
     render(
       <MantineProvider env="test">
         <SettingsProvider>
-          <Todo />
-        </SettingsProvider>
+  <AuthContext.Provider
+    value={{
+      loggedIn: true,
+      user: { name: 'Administrator' },
+      can: () => true,
+    }}
+  >
+    <Todo />
+  </AuthContext.Provider>
+</SettingsProvider>
       </MantineProvider>
     );
 

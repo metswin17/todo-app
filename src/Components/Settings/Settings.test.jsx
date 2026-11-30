@@ -1,6 +1,23 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
 import App from '../../App';
+import { AuthContext } from '../../Auth/Context';
+
+function renderApp() {
+  return render(
+    <MantineProvider env="test">
+      <AuthContext.Provider
+        value={{
+          loggedIn: true,
+          user: { name: 'Administrator' },
+          can: () => true,
+        }}
+      >
+        <App />
+      </AuthContext.Provider>
+    </MantineProvider>
+  );
+}
 
 describe('Settings Component Tests', () => {
 
@@ -9,11 +26,7 @@ describe('Settings Component Tests', () => {
   });
 
   test('allows users to update application settings', () => {
-    render(
-      <MantineProvider env="test">
-        <App />
-      </MantineProvider>
-    );
+    renderApp();
 
     fireEvent.change(screen.getByLabelText('Items Per Page'), {
       target: { value: '2' },
@@ -31,11 +44,7 @@ describe('Settings Component Tests', () => {
   });
 
   test('saves user preferences to local storage', () => {
-    render(
-      <MantineProvider env="test">
-        <App />
-      </MantineProvider>
-    );
+    renderApp();
 
     fireEvent.change(screen.getByLabelText('Items Per Page'), {
       target: { value: '5' },
@@ -65,23 +74,14 @@ describe('Settings Component Tests', () => {
       sortWord: 'difficulty',
     }));
 
-    render(
-      <MantineProvider env="test">
-        <App />
-      </MantineProvider>
-    );
-
+    renderApp();
     expect(screen.getByText('Items Per Page: 4')).toBeInTheDocument();
 
     expect(screen.getByText('Show Completed Items: Yes')).toBeInTheDocument();
   });
 
   test('displays the selected number of tasks per page', () => {
-    render(
-      <MantineProvider env="test">
-        <App />
-      </MantineProvider>
-    );
+    renderApp();
 
     fireEvent.change(screen.getByLabelText('Items Per Page'), {
       target: { value: '2' },
@@ -117,12 +117,7 @@ describe('Settings Component Tests', () => {
   });
 
   test('allows users to show and hide completed tasks', () => {
-    render(
-      <MantineProvider env="test">
-        <App />
-      </MantineProvider>
-    );
-
+    renderApp();
     fireEvent.change(screen.getByLabelText('To Do Item'), {
       target: { value: 'Wash Car' },
     });
